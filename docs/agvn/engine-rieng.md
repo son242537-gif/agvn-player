@@ -872,6 +872,11 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
   với `on`, `enterFullscreen`, `setAlwaysOnTop`, `reload`..., `nw.App.manifest` đọc `package.json`, `nw.Screen`), cho
   script gọi thẳng `nw` mà không hỏi. Game MV và Tyrano không có `nw` như trước. Save: localStorage của trang, hay file
   ghi qua `fs` (cũng vào localStorage). Save của bản Windows hay JoiPlay (`save/`, `savedata/`) chưa được chuyển sang.
+- **`nw.Window.open` (29/12/2026):** trước đây không có, game gọi tới là lỗi "is not a function". Điện thoại chỉ có một
+  cửa sổ, nên trang được mở thay chỗ trang đang chạy khi game tự rời cửa sổ của mình trong 10 giây: đóng hoặc ẩn nó
+  (`close`, `hide`, `window.close`), hay `package.json` để nó ẩn (`"show": false`) và nó mở trang kia ngay lúc đầu, như
+  các trang mở đầu (launcher) vẫn làm. Cửa sổ phụ của một game đang chạy (hướng dẫn, công cụ) không hiện, game chạy
+  tiếp, console ghi địa chỉ của nó. Test: `html_nwjs_sim.js`.
 - **Game nhiều trang (`AgvnHtmlPages`, 29/12/2026):**
   - Trước đây chỉ trang mở đầu và các trang tên `index.html` có `html-compat.js`: game chuyển sang `game.html` thì từ đó
     `require`, `process`, `nw` không còn, trong khi trên PC trang nào cũng có. Nay mọi trang `.html` của game NW.js và

@@ -22,7 +22,9 @@
  *  7. The page counts as the picked window while it shows (document.hasFocus): RPG Maker MZ moves its scenes only
  *     then, and WebView can leave the page without the focus, so every MZ game stood still on its first scene.
  *  8. Other NW.js games made of pages (the app sets __agvnNwjs first, AgvnNwjsGame) also get `nw` as NW.js has it,
- *     for scripts that call nw.Window.get() or nw.App without asking whether they run on NW.js.
+ *     for scripts that call nw.Window.get() or nw.App without asking whether they run on NW.js. A phone shows one
+ *     window: the page given to nw.Window.open comes in this one's place when the game leaves its own (a launcher,
+ *     which closes or hides it), and is not shown beside a game that goes on.
  *  9. RPG Maker MZ's touch buttons take a narrow img/system/ButtonSet (the app's empty picture for a missing or
  *     unreadable one, an MV game's) stretched to the size they are cut from, instead of stopping the game with
  *     "ButtonSet image is too small".
@@ -416,6 +418,31 @@
     var gui = { Window: { get: function () { return nwWindow; } }, App: { quit: noop, argv: [], dataPath: '/' },
         Shell: { openExternal: noop, openItem: noop }, Menu: function () { return { append: noop, createMacBuiltin: noop }; },
         MenuItem: function () { return {}; }, Screen: { Init: noop, on: noop, screens: [] } };
+    // 8: the page asked for with nw.Window.open, and when the game left its own window: it goes there when the two are
+    // within 10 s of each other. Null: the game has said nothing, and package.json may have the first page's window hidden
+    var asked = null, leftAt = null;
+    function go() { if (asked && leftAt && Math.abs(leftAt - asked.at) < 10000) location.href = asked.url; }
+    function leave() { leftAt = Date.now(); go(); }
+    nwWindow.close = nwWindow.hide = leave;
+    nwWindow.show = function () { leftAt = 0; };
+    if (window.__agvnNwjs) window.close = leave;
+    gui.Window.open = function (url, options, done) { // the window comes back (NW.js to 0.12) and goes to {done} (0.13 on)
+        var win = Object.create(nwWindow), to = new URL(url, location.href), own = (gui.App.manifest || {}).window;
+        win.on = win.once = function (name, f) {
+            if (name === 'loaded') setTimeout(function () { f.call(win); }, 0); // where a launcher closes itself
+            return win;
+        };
+        win.show = win.hide = noop;
+        win.close = function () { asked = null; };
+        if (typeof options === 'function') done = options;
+        if (typeof done === 'function') setTimeout(function () { done(win); }, 0);
+        console.warn('[AGVN] nw.Window.open: điện thoại chỉ có một cửa sổ: ' + to.href);
+        if (to.host !== location.host || to.href === location.href) return win; // not the game's, or itself: no end to that
+        asked = { url: to.href, at: Date.now() };
+        if (leftAt === null && own && own.show === false && !document.referrer && os.uptime() < 10) leftAt = Date.now();
+        go();
+        return win;
+    };
     // os: a plugin that measures the machine read os.cpus() and os.totalmem() as it ticked, and stopped on each
     // "os.cpus is not a function" (07/11/2026): what the phone tells, else plain numbers
     var nav = typeof navigator !== 'undefined' ? navigator : {};
