@@ -57,7 +57,7 @@
     <string name="agvn_nc_add_all">全部添加</string>
     <string name="agvn_nc_add_all_looking">正在逐个查看游戏…</string>
     <string name="agvn_nc_add_all_ask">将把这 %1$d 个游戏添加到游戏库，使用应用为你的手机选择的设置：</string>
-    <string name="agvn_nc_add_all_left">列表中留下 %1$d 个游戏：有两份相同的、游戏库里已有，或应用还不确定怎样运行。请逐个点按添加。</string>
+    <string name="agvn_nc_add_all_left">列表中留下 %1$d 个游戏：有两份相同的、游戏库里已有、文件缺失或有误，或应用还不确定怎样运行。请逐个点按添加。</string>
     <string name="agvn_nc_add_all_progress">正在添加游戏 %1$d/%2$d…\n%3$s</string>
     <string name="agvn_nc_add_all_done">已将 %1$d 个游戏添加到游戏库。</string>
     <string name="agvn_nc_add_all_failed">没有添加：%1$s。\n手机存储可能已满，请清理一些空间后再试。</string>
@@ -71,6 +71,8 @@
     <string name="agvn_nc_installer_title">这是安装程序，还不是游戏</string>
     <string name="agvn_nc_installer_row">安装程序，还不是游戏</string>
     <string name="agvn_nc_installer">“%1$s”是电脑用的安装程序。游戏还打包在里面，所以现在不能玩。有两种办法：\n\n1. 在电脑上运行安装程序，然后把安装好的整个游戏文件夹复制到手机，再添加到应用。\n\n2. 下载已经安装好的游戏版本：解压后直接就是游戏文件夹，而不是安装程序。</string>
+    <string name="agvn_nc_installer_may_run">有些游戏就是这样整个打包成一个文件，可以直接运行。如果你确定这个游戏不需要安装，请点“仍然添加”。</string>
+    <string name="agvn_nc_installer_add">仍然添加</string>
     <string name="agvn_nc_add_tap_file">这个文件夹里有文件“%1$s”，但应用不确定它是不是游戏。如果是，请点“选择其他文件夹”，打开这个文件夹，再点该文件。</string>
     <string name="agvn_nc_add_file_unread">应用暂时打不开文件“%1$s”：文件已加密、已损坏，或属于应用还读不了的类型。请找到完整的 Windows 版游戏（带 .exe 文件），再点 .exe 文件添加。</string>
     <string name="agvn_nc_ver_new">这是新版本</string>

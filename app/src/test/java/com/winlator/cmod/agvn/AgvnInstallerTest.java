@@ -73,6 +73,16 @@ public class AgvnInstallerTest {
     }
 
     @Test
+    public void aGameInOneFileCanStillBeAdded() throws Exception {
+        File dir = dir("a", "Hoa.exe", exe(".rsrc", NSIS, 900), "Hoa Setup.exe", exe(".rsrc", NSIS, 900), "setup.exe", exe(".rsrc", NSIS, 900),
+                "Mai.exe", exe(".rsrc", INNO, 900), "Lan.exe", exe(".wixburn", NSIS, 900), "Cuc.exe");
+        assertTrue(AgvnInstaller.mayRun(new File(dir, "Hoa.exe")));
+        for (String sure : new String[]{"setup.exe", "Mai.exe", "Lan.exe", "Cuc.exe"}) assertFalse(sure, AgvnInstaller.mayRun(new File(dir, sure)));
+        File alone = dir("b", "Hoa.exe", exe(".rsrc", NSIS, 900), "readme.txt");
+        assertEquals("what \"Vẫn thêm\" adds", "Hoa.exe", AgvnGameImporter.load(alone).exe);
+    }
+
+    @Test
     public void anotherProgramThereMayBeTheGame() throws Exception {
         assertNull(in(dir("a", "setup.exe", "Hoa.exe")));
         assertNull("below it too", in(dir("b", "Play.exe", exe(".rsrc", NSIS, 900), "bin/hoa.exe")));

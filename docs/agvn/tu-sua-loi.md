@@ -5028,7 +5028,7 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
 - **"Thêm tất cả" (29/12/2026, `AgvnAddAll`):** ở dòng "Chưa thêm" khi có từ hai game app đã nhận chắc: biết engine, có hồ
   sơ, hoặc là game web "Chạy nhẹ" được. Hỏi một lần, kể tên từng game, rồi thêm lần lượt theo mức máy đang chọn. Để lại
   trong danh sách, chạm từng game mới thêm: hai bản hay hai phiên bản của một game (cùng tên bỏ số phiên bản, hoặc Unity
-  cùng hãng và tên), game đã có trong thư viện hay vừa dời chỗ, hồ sơ có mục sai, thư mục nhiều game, engine lạ. Game nào
+  cùng hãng và tên), game đã có trong thư viện hay vừa dời chỗ, thiếu tệp, hồ sơ có mục sai, thư mục nhiều game, engine lạ. Game nào
   thêm hỏng thì bỏ qua, cuối cùng kể tên.
 - **Màn xem trước (29/12/2026, `AgvnImportDetails`):** hình của game, tên, chỗ để, điều cần biết (máy đang ít RAM trống, máy
   có chơi được không, tệp cấu hình ghi sai) và nút "Thêm" (trước là "Nhập"). Mức máy, tệp chạy, FPS, độ phân giải, bộ phím,
@@ -5042,7 +5042,8 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   mang tên khác (nhận bằng dấu bộ cài để lại trong exe): app nói đó là bộ cài và hai cách (cài trên PC rồi chép thư mục sang,
   hoặc tải bản đã cài sẵn). Trong danh sách, thư mục như vậy ở nhóm "app chưa nhận ra là game", ghi "Bộ cài, chưa phải
   game". Còn một tệp chạy khác trong đó hay trong thư mục con thì không coi là bộ cài. Tự chọn `setup.exe` vẫn thêm được
-  như trước, màn xem trước nhắc thêm đoạn này.
+  như trước, màn xem trước nhắc thêm đoạn này. NSIS cũng dùng để gói cả game vào một `.exe` chạy thẳng, nên tệp NSIS không
+  mang tên setup/install thì hộp đó có thêm nút "Vẫn thêm" (`AgvnInstaller.mayRun`).
 - **Không thêm được (29/12/2026, `AgvnProfileException.say`):** hộp "Chưa thêm được game" nói một trong bốn việc, đủ 6 thứ
   tiếng: không có tệp chạy, tệp chạy đã mất, tên thư mục có chữ "wine" rồi dấu cách, tệp `agvn-profile.json` ghi sai. Lý do
   đúng từng chữ (khoá nào, giá trị nào) chỉ vào nhật ký. Trước đó lỗi gì cũng mang tên "Profile game không hợp lệ".

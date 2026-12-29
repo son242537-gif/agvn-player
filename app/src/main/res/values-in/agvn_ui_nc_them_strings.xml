@@ -57,7 +57,7 @@
     <string name="agvn_nc_add_all">Tambah semua</string>
     <string name="agvn_nc_add_all_looking">Memeriksa setiap game…</string>
     <string name="agvn_nc_add_all_ask">%1$d game ini akan ditambahkan ke pustaka, dengan setelan yang dipilih aplikasi untuk ponsel Anda:</string>
-    <string name="agvn_nc_add_all_left">%1$d game dibiarkan di daftar: ada dua salinan yang sama, sudah ada di pustaka, atau aplikasi belum yakin cara menjalankannya. Ketuk satu per satu untuk menambahkannya.</string>
+    <string name="agvn_nc_add_all_left">%1$d game dibiarkan di daftar: ada dua salinan yang sama, sudah ada di pustaka, ada file yang kurang atau salah, atau aplikasi belum yakin cara menjalankannya. Ketuk satu per satu untuk menambahkannya.</string>
     <string name="agvn_nc_add_all_progress">Menambahkan game %1$d/%2$d…\n%3$s</string>
     <string name="agvn_nc_add_all_done">%1$d game ditambahkan ke pustaka.</string>
     <string name="agvn_nc_add_all_failed">Belum ditambahkan: %1$s.\nPenyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi.</string>
@@ -71,6 +71,8 @@
     <string name="agvn_nc_installer_title">Ini penginstal, belum game</string>
     <string name="agvn_nc_installer_row">Penginstal, belum game</string>
     <string name="agvn_nc_installer">\"%1$s\" adalah penginstal untuk PC. Game masih ada di dalamnya, jadi belum bisa dimainkan. Ada dua cara:\n\n1. Jalankan penginstal di PC, lalu salin seluruh folder game yang sudah terpasang ke ponsel dan tambahkan ke aplikasi.\n\n2. Unduh versi game yang sudah terpasang: setelah diekstrak langsung ada folder game, bukan penginstal.</string>
+    <string name="agvn_nc_installer_may_run">Ada beberapa game yang dikemas dalam satu file seperti ini dan bisa langsung berjalan. Jika Anda yakin game ini tidak perlu dipasang, ketuk \"Tetap tambahkan\".</string>
+    <string name="agvn_nc_installer_add">Tetap tambahkan</string>
     <string name="agvn_nc_add_tap_file">Folder ini berisi file \"%1$s\", tetapi aplikasi belum yakin itu game. Jika memang game, ketuk \"Pilih folder lain\", buka folder ini, lalu ketuk file itu.</string>
     <string name="agvn_nc_add_file_unread">Aplikasi belum bisa membuka file \"%1$s\": file terkunci, rusak, atau dari jenis yang belum bisa dibaca aplikasi. Cari versi lengkap game untuk Windows (ada file .exe), lalu ketuk file .exe untuk menambahkannya.</string>
     <string name="agvn_nc_ver_new">Ini versi baru</string>

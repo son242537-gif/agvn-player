@@ -57,7 +57,7 @@
     <string name="agvn_nc_add_all">Add all</string>
     <string name="agvn_nc_add_all_looking">Looking at each game…</string>
     <string name="agvn_nc_add_all_ask">To be added to the library, with the settings the app picks for your phone (%1$d):</string>
-    <string name="agvn_nc_add_all_left">Left in the list: %1$d. There are two copies of the game, it is already in the library, or the app is not sure how to run it. Tap each one to add it.</string>
+    <string name="agvn_nc_add_all_left">Left in the list: %1$d. There are two copies of the game, it is already in the library, files are missing or wrong, or the app is not sure how to run it. Tap each one to add it.</string>
     <string name="agvn_nc_add_all_progress">Adding game %1$d/%2$d…\n%3$s</string>
     <string name="agvn_nc_add_all_done">Added to the library: %1$d.</string>
     <string name="agvn_nc_add_all_failed">Not added: %1$s.\nYour phone\'s storage may be full: free some space and try again.</string>
@@ -71,6 +71,8 @@
     <string name="agvn_nc_installer_title">This is an installer, not the game yet</string>
     <string name="agvn_nc_installer_row">Installer, not the game yet</string>
     <string name="agvn_nc_installer">\"%1$s\" is an installer for a PC. The game is still packed inside it, so it cannot be played yet. There are two ways:\n\n1. Run the installer on a PC, then copy the whole installed game folder to the phone and add it to the app.\n\n2. Download a version of the game that is already installed: extracting it gives you the game folder, not an installer.</string>
+    <string name="agvn_nc_installer_may_run">A few games are packed into a single file like this and run as they are. If you are sure this game needs no installing, tap \"Add anyway\".</string>
+    <string name="agvn_nc_installer_add">Add anyway</string>
     <string name="agvn_nc_add_tap_file">This folder has the file \"%1$s\", but the app is not sure it is a game. If it is, tap \"Pick another folder\", open this folder and tap that file.</string>
     <string name="agvn_nc_add_file_unread">The app cannot open the file \"%1$s\": it is locked, damaged, or of a kind the app cannot read yet. Get the full Windows version of the game (with an .exe file), then tap the .exe to add it.</string>
     <string name="agvn_nc_ver_new">This is a new version</string>

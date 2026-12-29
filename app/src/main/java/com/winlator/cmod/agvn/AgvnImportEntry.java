@@ -37,6 +37,8 @@ public final class AgvnImportEntry {
     public boolean unsure;
     /** The installer this folder holds instead of a game, or null; {@link #unsure} too. */
     public File installer;
+    /** {@link #installer} may be the game itself, in one file ({@link AgvnInstaller#mayRun}). */
+    boolean installerMayRun;
     /** The one game of its folder, and the app knows it: its engine, its profile, or a page "Chạy nhẹ" runs ({@link AgvnAddAll}). */
     boolean sure;
     /** What its card starts by the player's choice ({@link AgvnExeChoice#EXTRA_CHOSEN}), for "Cập nhật" to keep; else null. */
@@ -74,6 +76,7 @@ public final class AgvnImportEntry {
                     row.hasProfile, row.exe, row.engine, row.existing, row.variant);
             shown.unsure = true;
             shown.installer = installer;
+            shown.installerMayRun = installer != null && AgvnInstaller.mayRun(installer);
             shown.chosen = row.chosen;
             out.add(shown);
         }

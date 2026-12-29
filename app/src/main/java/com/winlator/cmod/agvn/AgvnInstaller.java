@@ -30,8 +30,7 @@ final class AgvnInstaller {
     private static final Pattern PART = Pattern.compile("redist|directx|dxwebsetup|dotnet|ndp\\d|oalinst|physx|autorun");
     private static final Set<String> PART_FOLDERS = new HashSet<>(
             Arrays.asList("_commonredist", "commonredist", "_redist", "redist", "directx"));
-    private static final byte[][] MARKS = {"JR.Inno.Setup".getBytes(StandardCharsets.US_ASCII),
-            "Nullsoft.NSIS".getBytes(StandardCharsets.US_ASCII)};
+    private static final String INNO = "JR.Inno.Setup", NSIS = "Nullsoft.NSIS", WIX = ".wixburn";
     private static final int TAIL = 256 << 10, DEPTH = 3, MAX_FOLDERS = 300;
 
     private AgvnInstaller() {}
@@ -62,25 +61,32 @@ final class AgvnInstaller {
     static boolean is(File file) {
         String name = file.getName().toLowerCase(Locale.ROOT);
         if (GameExeResolver.neverAGame(name) || PART.matcher(name).find()) return false;
-        return NAMED.matcher(name).matches() || name.endsWith(".exe") && made(file);
+        return NAMED.matcher(name).matches() || name.endsWith(".exe") && maker(file) != null;
     }
 
-    private static boolean made(File exe) {
+    /** False for certain installers only. NSIS also packs a whole game in one exe that runs without being installed. */
+    static boolean mayRun(File installer) {
+        return !NAMED.matcher(installer.getName().toLowerCase(Locale.ROOT)).matches() && NSIS.equals(maker(installer));
+    }
+
+    /** What {@code exe} was packed with, or null when it is no installer. */
+    private static String maker(File exe) {
         try (RandomAccessFile f = new RandomAccessFile(exe, "r")) {
             AgvnPeFacts.Header h = AgvnPeFacts.Header.read(f);
-            if (h == null) return false;
+            if (h == null) return null;
             long end = 0;
             for (int i = 0; i < h.count; i++) {
-                if (new String(h.table, i * 40, 8, StandardCharsets.US_ASCII).equals(".wixburn")) return true;
+                if (new String(h.table, i * 40, 8, StandardCharsets.US_ASCII).equals(WIX)) return WIX;
                 end = Math.max(end, AgvnPeCheck.u32(h.table, i * 40 + 20) + AgvnPeCheck.u32(h.table, i * 40 + 16));
             }
-            if (end <= 0 || f.length() <= end) return false; // nothing packed behind the program
+            if (end <= 0 || f.length() <= end) return null; // nothing packed behind the program
             long from = Math.max(0, end - TAIL);
             byte[] tail = AgvnPeCheck.read(f, from, (int) (end - from));
-            for (byte[] mark : MARKS) if (tail != null && AgvnUnityInput.indexOf(tail, tail.length, mark) >= 0) return true;
-            return false;
+            for (String mark : new String[]{INNO, NSIS})
+                if (tail != null && AgvnUnityInput.indexOf(tail, tail.length, mark.getBytes(StandardCharsets.US_ASCII)) >= 0) return mark;
+            return null;
         } catch (IOException | RuntimeException e) {
-            return false;
+            return null;
         }
     }
 
@@ -89,11 +95,13 @@ final class AgvnInstaller {
         return ctx.getString(R.string.agvn_nc_installer, AgvnImportTwin.where(ctx, file));
     }
 
-    static void tell(Context ctx, File file) {
-        new AlertDialog.Builder(ctx)
+    /** {@code add}: adds it all the same, for one that {@link #mayRun}; else null. */
+    static void tell(Context ctx, File file, Runnable add) {
+        AlertDialog.Builder box = new AlertDialog.Builder(ctx)
                 .setTitle(R.string.agvn_nc_installer_title)
-                .setMessage(words(ctx, file))
-                .setPositiveButton(R.string.agvn_close, null)
-                .show();
+                .setMessage(add == null ? words(ctx, file) : words(ctx, file) + "\n\n" + ctx.getString(R.string.agvn_nc_installer_may_run))
+                .setPositiveButton(R.string.agvn_close, null);
+        if (add != null) box.setNeutralButton(R.string.agvn_nc_installer_add, (d, w) -> add.run());
+        box.show();
     }
 }
