@@ -53,7 +53,7 @@ Thư viện và Big Picture đều hỏi, tùy màn hình nào đang mở: hộp
 
 - **Nút "?"** cạnh mỗi cách sửa (`AgvnFixHelp`): nói cách đó làm gì và đổi lại là gì, bằng vài câu. Ở "Tự sửa lỗi" có một nút
   "?" cạnh "Thử cách 1", nói về mọi cách trong danh sách. Cách sửa mới trong `game-problems.json` phải có lời giải thích:
-  `AgvnFixHelpTest` hỏng nếu thiếu.
+  `AgvnFixHelpTest` hỏng nếu thiếu. Đổi tên một nút thì sửa cả lời giải thích của lỗi nhắc tên nút đó, đủ sáu tiếng.
 
 ## Khi nào app tự làm, không hỏi (từ 29/12/2026, `AgvnAutoStart`)
 

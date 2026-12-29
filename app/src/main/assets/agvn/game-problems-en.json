@@ -102,7 +102,7 @@
     },
     "swapchain-frozen": {
       "title": "The game froze right after changing display mode",
-      "cause": "The game just changed resolution or turned on vsync, often when entering a menu, then drew no more frames and stands still. This is common in Unity games: while cleaning up its memory, the game waits forever for a thread that doesn't answer. Some games get in after a restart. If it stops like this every time, try stopping the game from cleaning up memory (uses more RAM), then \"Disable Present Wait\" and \"Frame sync\"."
+      "cause": "The game just changed resolution or turned on vsync, often when entering a menu, then drew no more frames and stands still. This is common in Unity games: while cleaning up its memory, the game waits forever for a thread that doesn't answer. Some games get in after a restart. If it stops like this every time, try stopping the game from cleaning up memory (uses more RAM), then \"Do not wait for the screen to show each frame (Present Wait)\" and \"Frame sync\"."
     },
     "froze-loading": {
       "title": "The game isn't frozen: it is loading its data very slowly",
@@ -310,7 +310,7 @@
     },
     "report-slow": {
       "title": "Slow, choppy, laggy game",
-      "cause": "The game is slow when the phone's GPU or CPU can't keep up. Lowering Graphics takes load off the GPU; DXVK running directly on the ARM chip and a faster CPU emulator take load off the CPU."
+      "cause": "The game is slow when the phone's GPU or CPU can't keep up. Lowering Graphics takes load off the GPU; drawing with less work for the phone (DXVK) and running the game in a faster way take load off the CPU."
     },
     "report-freeze": {
       "title": "The game freezes or hangs",
@@ -342,7 +342,7 @@
     },
     "report-other": {
       "title": "Other problem",
-      "cause": "The app tries the general fixes: going back to settings that worked, back to the original settings, a more stable CPU emulator, changing DXVK and the driver."
+      "cause": "The app tries the general fixes: going back to settings that worked, back to the original settings, running the game in a safer way, changing DXVK and the driver."
     }
   }
 }

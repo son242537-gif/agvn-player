@@ -102,7 +102,7 @@
     },
     "swapchain-frozen": {
       "title": "Game membeku tepat setelah mengganti mode gambar",
-      "cause": "Game baru saja mengganti resolusi atau mengaktifkan vsync, biasanya saat masuk menu, lalu tidak menggambar frame lagi dan diam. Ini sering terjadi pada game Unity: saat membersihkan memori, game menunggu terus thread yang tidak menjawab. Ada game yang bisa masuk setelah dibuka ulang. Jika selalu macet seperti ini, coba cegah game membersihkan memori (butuh RAM lebih banyak), lalu \"Matikan Present Wait\" dan \"Sinkron frame\"."
+      "cause": "Game baru saja mengganti resolusi atau mengaktifkan vsync, biasanya saat masuk menu, lalu tidak menggambar frame lagi dan diam. Ini sering terjadi pada game Unity: saat membersihkan memori, game menunggu terus thread yang tidak menjawab. Ada game yang bisa masuk setelah dibuka ulang. Jika selalu macet seperti ini, coba cegah game membersihkan memori (butuh RAM lebih banyak), lalu \"Tidak menunggu layar menampilkan tiap frame (Present Wait)\" dan \"Sinkron frame\"."
     },
     "froze-loading": {
       "title": "Game tidak macet: sedang memuat data dengan sangat lambat",
@@ -310,7 +310,7 @@
     },
     "report-slow": {
       "title": "Game lambat, tersendat, lag",
-      "cause": "Game lambat saat GPU atau CPU ponsel tidak sanggup mengikuti. Menurunkan Grafis meringankan kerja GPU; DXVK yang berjalan langsung di chip ARM dan emulator CPU yang lebih cepat meringankan kerja CPU."
+      "cause": "Game lambat saat GPU atau CPU ponsel tidak sanggup mengikuti. Menurunkan Grafis meringankan kerja GPU; gambar dengan beban lebih ringan (DXVK) dan menjalankan game dengan cara lebih cepat meringankan kerja CPU."
     },
     "report-freeze": {
       "title": "Game membeku, macet",
@@ -342,7 +342,7 @@
     },
     "report-other": {
       "title": "Masalah lain",
-      "cause": "Aplikasi mencoba cara umum: pakai lagi konfigurasi yang pernah berjalan, kembali ke konfigurasi asli, emulator CPU yang lebih stabil, ganti DXVK dan driver."
+      "cause": "Aplikasi mencoba cara umum: pakai lagi konfigurasi yang pernah berjalan, kembali ke konfigurasi asli, menjalankan game dengan cara lebih aman, ganti DXVK dan driver."
     }
   }
 }

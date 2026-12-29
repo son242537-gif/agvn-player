@@ -144,7 +144,7 @@
     { "id": "swapchain-frozen",
       "when": ["froze", "swapchain-last"],
       "title": "Game đứng hình ngay sau khi đổi chế độ hình",
-      "cause": "Game vừa đổi độ phân giải hoặc bật vsync, thường lúc vào menu, rồi không vẽ thêm khung nào và đứng yên. Hay gặp ở game Unity: lúc dọn bộ nhớ, game chờ mãi một luồng không trả lời. Có game mở lại là vào được. Nếu lần nào cũng đứng như vậy, thử không cho game dọn bộ nhớ (tốn thêm RAM), rồi \"Tắt Present Wait\" và \"Đồng bộ khung hình\".",
+      "cause": "Game vừa đổi độ phân giải hoặc bật vsync, thường lúc vào menu, rồi không vẽ thêm khung nào và đứng yên. Hay gặp ở game Unity: lúc dọn bộ nhớ, game chờ mãi một luồng không trả lời. Có game mở lại là vào được. Nếu lần nào cũng đứng như vậy, thử không cho game dọn bộ nhớ (tốn thêm RAM), rồi \"Không chờ màn hình hiện xong từng khung (Present Wait)\" và \"Đồng bộ khung hình\".",
       "fixes": ["start-again", "unity-gc-off", "present-wait-off", "present-sync", "rgss-light", "easyrpg-light", "renpy-light", "page-light", "emulator-stable", "dxvk-other", "driver-other", "send-logs"] },
     { "id": "froze-probing",
       "when": ["froze", "windows"],
@@ -416,7 +416,7 @@
     { "id": "report-slow",
       "when": ["reported"],
       "title": "Game chậm, giật, lag",
-      "cause": "Game chậm khi GPU hoặc CPU của máy làm không kịp. Hạ Đồ họa bớt việc cho GPU; DXVK chạy thẳng trên chip ARM và giả lập CPU nhanh hơn bớt việc cho CPU.",
+      "cause": "Game chậm khi GPU hoặc CPU của máy làm không kịp. Hạ Đồ họa bớt việc cho GPU; vẽ hình nhẹ máy hơn (DXVK) và chạy game kiểu nhanh hơn bớt việc cho CPU.",
       "fixes": ["godot-light", "renpy-light", "rgss-light", "easyrpg-light", "page-light", "quality-down", "dxvk-arm64ec", "godot-light-renderer", "render-gmem", "render-auto", "emulator-fast", "rgss-frameskip", "power-save-settings", "send-logs"] },
     { "id": "report-freeze",
       "when": ["reported"],
@@ -456,7 +456,7 @@
     { "id": "report-other",
       "when": ["reported"],
       "title": "Lỗi khác",
-      "cause": "App thử các cách chung: dùng lại cấu hình đã chạy được, về cấu hình gốc, giả lập CPU ổn định hơn, đổi DXVK và driver.",
+      "cause": "App thử các cách chung: dùng lại cấu hình đã chạy được, về cấu hình gốc, chạy game kiểu chắc chắn hơn, đổi DXVK và driver.",
       "fixes": ["restore-good", "exe-64", "reset", "emulator-stable", "godot-light", "godot-light-renderer", "godot-renderer", "dxvk-other", "driver-other", "mods-off", "run-windows", "send-logs"] }
   ]
 }

@@ -102,7 +102,7 @@
     },
     "swapchain-frozen": {
       "title": "Nag-freeze ang game pagkatapos magpalit ng display mode",
-      "cause": "Kakapalit lang ng game ng resolution o kaka-on lang ng vsync, kadalasan pagpasok sa menu, saka hindi na gumuhit ng bagong frame at tumigil. Karaniwan ito sa mga larong Unity: habang naglilinis ng memory, walang hanggang hinihintay ng game ang isang thread na hindi sumasagot. May mga larong nakakapasok na kapag ni-restart. Kung palagi itong tumitigil nang ganito, subukang pigilan ang game na maglinis ng memory (mas maraming RAM), saka ang \"I-off ang Present Wait\" at \"Frame sync\"."
+      "cause": "Kakapalit lang ng game ng resolution o kaka-on lang ng vsync, kadalasan pagpasok sa menu, saka hindi na gumuhit ng bagong frame at tumigil. Karaniwan ito sa mga larong Unity: habang naglilinis ng memory, walang hanggang hinihintay ng game ang isang thread na hindi sumasagot. May mga larong nakakapasok na kapag ni-restart. Kung palagi itong tumitigil nang ganito, subukang pigilan ang game na maglinis ng memory (mas maraming RAM), saka ang \"Huwag hintaying maipakita ng screen ang bawat frame (Present Wait)\" at \"Frame sync\"."
     },
     "froze-loading": {
       "title": "Hindi naka-freeze ang game: napakabagal lang nitong mag-load ng data",
@@ -310,7 +310,7 @@
     },
     "report-slow": {
       "title": "Mabagal, putol-putol, nagla-lag ang game",
-      "cause": "Bumabagal ang game kapag hindi makahabol ang GPU o CPU ng phone. Binabawasan ng pagbaba ng Graphics ang trabaho ng GPU; binabawasan naman ng DXVK na direktang tumatakbo sa ARM chip at ng mas mabilis na CPU emulation ang trabaho ng CPU."
+      "cause": "Bumabagal ang game kapag hindi makahabol ang GPU o CPU ng phone. Binabawasan ng pagbaba ng Graphics ang trabaho ng GPU; binabawasan naman ng mas magaang pagguhit (DXVK) at ng mas mabilis na paraan ng pagpapatakbo ng game ang trabaho ng CPU."
     },
     "report-freeze": {
       "title": "Nag-freeze, nag-hang ang game",
@@ -342,7 +342,7 @@
     },
     "report-other": {
       "title": "Ibang error",
-      "cause": "Susubukan ng app ang mga pangkalahatang paraan: gamitin ulit ang config na gumana, ibalik sa orihinal na config, mas stable na CPU emulation, palitan ang DXVK at driver."
+      "cause": "Susubukan ng app ang mga pangkalahatang paraan: gamitin ulit ang config na gumana, ibalik sa orihinal na config, patakbuhin ang game sa mas siguradong paraan, palitan ang DXVK at driver."
     }
   }
 }
