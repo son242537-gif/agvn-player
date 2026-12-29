@@ -155,7 +155,7 @@ public class ControlsProfile implements Comparable<ControlsProfile> {
             }
             if (controllersJSONArray.length() > 0) data.put("controllers", controllersJSONArray);
 
-            FileUtils.writeString(file, data.toString());
+            com.winlator.cmod.agvn.AgvnKeySetFiles.write(file, data.toString()); // AGVN: another name is no new keys
         }
         catch (JSONException e) {}
     }
