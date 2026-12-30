@@ -12,7 +12,7 @@ rẻ ít RAM, có khi vẫn còn mới).
 --------------------------------------------------
 - Tải file AGVN-Player.apk từ agvn.io, hoặc từ link chính thức (luôn là bản mới nhất):
   https://github.com/son242537-gif/agvn-player/releases/latest/download/AGVN-Player.apk
-- File nặng khoảng 640 MB (có máy ghi 613 MB, vẫn là đủ): nên dùng Wi-Fi, để màn hình
+- File nặng khoảng 597 MB (có máy ghi 570 MB, vẫn là đủ): nên dùng Wi-Fi, để màn hình
   sáng, chờ trình duyệt báo tải xong rồi mới mở.
 - Mở file. Nếu điện thoại hỏi "Cho phép cài ứng dụng từ nguồn này?",
   bấm Cài đặt → bật "Cho phép từ nguồn này" → quay lại → Cài đặt.
