@@ -11,6 +11,7 @@ import org.junit.rules.TemporaryFolder;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.util.Arrays;
 
 /** A game whose files did not all arrive is said so as it is added, and a whole one never is. */
 public class AgvnGameMissingTest {
@@ -50,8 +51,10 @@ public class AgvnGameMissingTest {
         assertEquals("Unity 4", "", missing("An.exe", "UnityPlayer.dll", "An_Data/mainData", "An_Data/level0"));
         assertEquals("An_Data", missing("An.exe", "UnityPlayer.dll"));
         assertEquals("An_Data/globalgamemanagers An_Data/level0", missing("An.exe", "UnityPlayer.dll", "An_Data/app.info"));
-        assertEquals("An_Data/level1 An_Data/sharedassets0.assets", missing("An.exe", "UnityPlayer.dll", "An_Data/globalgamemanagers",
-                "An_Data/level0", "An_Data/level1=0", "An_Data/sharedassets0.assets=z"));
+        String[] broken = missing("An.exe", "UnityPlayer.dll", "An_Data/globalgamemanagers",
+                "An_Data/level0", "An_Data/level1=0", "An_Data/sharedassets0.assets=z").split(" ");
+        Arrays.sort(broken); // the files of a folder come in any order on Linux
+        assertEquals("An_Data/level1 An_Data/sharedassets0.assets", String.join(" ", broken));
         assertEquals("GameAssembly.dll", missing("An.exe", "UnityPlayer.dll", "An_Data/globalgamemanagers", "An_Data/level0",
                 "An_Data/il2cpp_data/Metadata/global-metadata.dat"));
         assertEquals("a DLL cut short, as a start checks it", "GameAssembly.dll", missing("An.exe", "UnityPlayer.dll", "GameAssembly.dll=0",

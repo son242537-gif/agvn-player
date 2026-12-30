@@ -197,6 +197,7 @@ public class AgvnSaveBackupsTest {
                 "profile/" + rel, null)), link, null, new File("none"), null);
         assertEquals(1, set.write(backup));
         assertTrue(AgvnSaveTransfer.names(AgvnSaveTransfer.file(backup)).contains("profile/" + SAVE));
+        assertTrue(user(SAVE).delete()); // one that is there already would not be put back
         assertEquals(1, restore(backup, new File(tmp.getRoot(), "vn")));
     }
 }

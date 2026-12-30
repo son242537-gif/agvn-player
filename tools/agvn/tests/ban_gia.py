@@ -87,6 +87,8 @@ class World:
                         # Windows gives a 64-bit program its ProgramFiles from this one
                         ProgramW6432=os.path.join(root, "programs"), PUBLIC=os.path.join(root, "public"),
                         GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+        # started from PowerShell 7, as on GitHub, Windows PowerShell would load that one's modules: no Get-FileHash
+        self.env.pop("PSMODULEPATH", None)
         self.git("init", "-q", "-b", "main")
         self.commit()
         self.git("init", "-q", "--bare", os.path.join(root, "xa.git"))

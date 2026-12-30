@@ -56,6 +56,7 @@ public class AgvnGameFolderTest {
         for (File root : new File[]{storage, card, drive, drive.getParentFile(), tmp.getRoot(), tmp.newFolder("elsewhere")})
             assertEquals(root.getName(), SHARED, check(game("A", root)).state);
         assertEquals("not known", SHARED, check(new AgvnGameFolder.Game("A", null, new File("D:/Game.exe"))).state);
+        assertTrue(new File(storage, "Download/A").mkdirs()); // Linux goes through a folder only when it is there
         assertEquals("the way out of the game's folder", SHARED, check(game("A", new File(storage, "Download/A/.."))).state);
     }
 

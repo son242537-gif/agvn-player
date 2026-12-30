@@ -15,6 +15,7 @@ import org.junit.rules.TemporaryFolder;
 import java.io.File;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 
 /** The saves of a Ren'Py 6 or 7 game on "Chạy nhẹ", which its Windows version cannot read, exported and put back. */
 public class AgvnRenpySavesTest {
@@ -67,8 +68,9 @@ public class AgvnRenpySavesTest {
         write(a.seven(SLOT), "played on");
         write(a.seven("persistent"), "seen");
         File zip = a.export();
-        assertEquals(Arrays.asList("agvn-save.txt", "renpy7/" + SLOT, "renpy7/persistent", "game/game/saves/" + SLOT),
-                AgvnSaveTransfer.names(AgvnSaveTransfer.file(zip)));
+        List<String> names = AgvnSaveTransfer.names(AgvnSaveTransfer.file(zip));
+        Collections.sort(names.subList(1, 3)); // the files of a folder come in any order on Linux
+        assertEquals(Arrays.asList("agvn-save.txt", "renpy7/" + SLOT, "renpy7/persistent", "game/game/saves/" + SLOT), names);
 
         // the same phone, the saves deleted and the game started again
         for (File f : new File[]{a.own(SLOT), a.seven(SLOT), a.seven("persistent")}) assertTrue(f.delete());
